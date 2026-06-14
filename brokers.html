@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Brokers — Trader Portal</title>
+  <meta name="description" content="Compare recommended brokers for Forex, Crypto and CFDs. Affiliate disclosure included.">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="site-header"><div class="logo"><div class="mark"></div><div><strong>Trader Portal</strong></div></div>
+      <nav class="nav"><a href="/">Calculators</a><a href="/guides/index.html">Guides</a><a class="active">Brokers</a></nav>
+    </header>
+
+    <main>
+      <h1>Broker Comparison</h1>
+      <p class="muted">Below are three recommended brokers. Links may be affiliate links — see disclosure below.</p>
+
+      <div class="card">
+        <table style="width:100%;border-collapse:collapse">
+          <thead><tr style="text-align:left"><th>Broker</th><th>Markets</th><th>Pros</th><th></th></tr></thead>
+          <tbody id="broker-table"></tbody>
+        </table>
+      </div>
+
+      <p style="margin-top:12px" class="muted"><strong>Affiliate disclosure:</strong> We may receive compensation from brokers listed. This does not influence our editorial content.</p>
+    </main>
+    <footer>Risk warning: Trading involves risk of loss. Privacy • Terms</footer>
+  </div>
+
+  <script src="/data/brokers.js"></script>
+  <script>
+    const tbody = document.getElementById('broker-table')
+    if(window.BROKERS){
+      BROKERS.forEach(b=>{
+        const tr = document.createElement('tr')
+        tr.innerHTML = `<td><strong>${b.name}</strong></td><td>${b.pros.join(', ')}</td><td>${b.pros.slice(0,2).join(' • ')}</td><td><a class="btn" href="${b.url}">Visit Broker</a></td>`
+        tbody.appendChild(tr)
+      })
+    }
+  </script>
+</body>
+</html>

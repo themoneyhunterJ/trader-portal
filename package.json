@@ -1,0 +1,11 @@
+{
+  "name": "trader-portal",
+  "version": "0.1.0",
+  "description": "Lightweight static trader resources portal with position size calculator",
+  "scripts": {
+    "start": "npx serve -s . -l 3000",
+    "dev": "npx http-server -c-1 -p 3000"
+  },
+  "author": "",
+  "license": "MIT"
+}

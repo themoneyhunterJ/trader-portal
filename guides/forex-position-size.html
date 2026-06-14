@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How to Calculate Position Size in Forex — Trader Portal</title>
+  <meta name="description" content="Learn step-by-step how to calculate position size and convert units to lots for Forex trades.">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <a href="/guides/index.html">← Back to Guides</a>
+    <h1>How to Calculate Position Size in Forex</h1>
+    <p class="muted">Accurate position sizing helps protect your capital and manage risk.</p>
+
+    <article class="card">
+      <p>Position sizing in Forex determines how many units (or lots) of a currency pair you should trade so that your potential loss — if the stop-loss is hit — does not exceed the percentage of your account you are willing to risk. The basic steps are straightforward:</p>
+
+      <h3>1. Decide risk per trade</h3>
+      <p>Choose the percentage of your account you are prepared to lose on a single trade. Many professional traders use 1% or less. For example, on a $10,000 account, 1% risk equals $100.</p>
+
+      <h3>2. Measure stop distance (in pips)</h3>
+      <p>Calculate the difference between your entry price and stop-loss in pips. For most major pairs a pip is 0.0001; for pairs with JPY it is 0.01. For example, if you enter EURUSD at 1.1200 and set a stop at 1.1150, the stop distance is 50 pips.</p>
+
+      <h3>3. Compute pip value and units</h3>
+      <p>The money at risk is your account size multiplied by risk percentage (e.g., $10,000 × 1% = $100). For many common cases where your account currency is the quote currency (e.g., a USD account trading EURUSD), the pip value per unit of base currency is approximately the pip size (0.0001) expressed in the quote currency. For a single unit of base currency a 1-pip move equals $0.0001; for a standard lot (100,000 units) one pip is about $10.</p>
+
+      <p>Thus an approachable formula is:</p>
+      <p class="muted"><strong>units = risk_amount / (stop_pips × pip_value_per_unit)</strong></p>
+
+      <h3>4. Convert units to lots</h3>
+      <p>Divide units by 100,000 to get standard lots. Micro lots (0.01 lots) are 1,000 units and mini lots (0.1 lots) are 10,000 units.</p>
+
+      <h3>Practical example</h3>
+      <p>Account $10,000, risk 1% → $100. Entry 1.1200, stop 1.1150 → 50 pips. Pip value per unit ≈ 0.0001 (so per lot pip value ≈ $10). Units = 100 / (50 × 0.0001) = 100 / 0.005 = 20,000 units = 0.2 lots.</p>
+
+      <h3>Notes and caveats</h3>
+      <p>These formulas are appropriate for many retail trading setups but omit cross-currency conversions and margin/leverage. If your account currency differs from the quote currency of the pair you trade, you should convert pip value into your account currency. Also consider commissions, spreads and broker-specific contract sizes when sizing trades.</p>
+
+      <p class="muted">This guide explains the math behind the calculator on the homepage. Always test your calculations on a demo account before trading live.</p>
+    </article>
+  </div>
+  <script src="/assets/js/calculator.js"></script>
+</body>
+</html>

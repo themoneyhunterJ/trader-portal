@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Risk Management Basics for Crypto Traders — Trader Portal</title>
+  <meta name="description" content="Core risk management principles for cryptocurrency trading, position sizing, and volatility considerations.">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <a href="/guides/index.html">← Back to Guides</a>
+    <h1>Risk Management Basics for Crypto Traders</h1>
+
+    <article class="card">
+      <p>Cryptocurrencies are typically more volatile than major Forex pairs. That higher volatility increases both opportunity and risk, so risk management must be central to any crypto trading approach. This guide covers the foundational practices that help preserve capital and make returns achievable over time.</p>
+
+      <h3>1. Use a small, consistent risk per trade</h3>
+      <p>Because large drawdowns are common in crypto markets, many traders opt for a smaller risk per trade compared with other markets. Keeping risk to 0.5–1% per trade ensures that a sequence of losses doesn’t deplete your account. Consistency is more important than picking the exact percent.</p>
+
+      <h3>2. Account for volatility when setting stops</h3>
+      <p>Crypto prices can swing wildly. Use measures like Average True Range (ATR) to set stops that respect recent volatility. A stop set too close will be hit frequently; a stop set too wide increases the monetary risk. Combine volatility-based stops with your chosen risk percent to compute position size.</p>
+
+      <h3>3. Position size math for crypto</h3>
+      <p>For crypto we usually compute position size as:</p>
+      <p class="muted"><strong>units = (account × risk%) / |entry − stop|</strong></p>
+      <p>Example: $5,000 account, risk 1% → $50. Entry $30, stop $27 → distance $3. Units = 50 / 3 ≈ 16.67 units.</p>
+
+      <h3>4. Consider leverage and margin</h3>
+      <p>Many crypto venues offer high leverage. While leverage magnifies winners, it also increases the chance of liquidation. Understand maintenance margin, fees and funding rates before adding leverage. Size positions conservatively if using leverage.</p>
+
+      <h3>5. Diversification and position limits</h3>
+      <p>Limit exposure to any single asset and avoid over-concentration. Consider maximum exposure per asset class and rebalance positions after large moves.</p>
+
+      <h3>6. Use a trading journal</h3>
+      <p>Record entry, stop, position size, rationale and outcome. Over time the journal reveals patterns and helps refine your risk rules.</p>
+
+      <p class="muted">Risk management is about survival first: protect capital, then pursue returns. These principles translate into the calculator on the homepage where stop distance and risk percent determine how many units you should trade.</p>
+    </article>
+  </div>
+  <script src="/assets/js/calculator.js"></script>
+</body>
+</html>

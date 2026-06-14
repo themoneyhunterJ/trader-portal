@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Position Size & Risk Calculator — Trader Portal</title>
+  <meta name="description" content="Fast position size and risk calculator for Forex, Crypto and CFDs. Mobile-first, privacy-friendly, and free to use.">
+  <meta property="og:title" content="Position Size & Risk Calculator" />
+  <meta property="og:description" content="Calculate position sizes, risk amount, pips and risk-reward ratios for Forex, Crypto and CFDs." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <div class="logo"><div class="mark"></div><div><strong>Trader Portal</strong><div class="muted">Tools & Guides</div></div></div>
+      <nav class="nav">
+        <a href="/" class="active">Calculators</a>
+        <a href="/guides/index.html">Guides</a>
+        <a href="/brokers.html">Brokers</a>
+        <a class="coming-soon">Journal (Coming soon)</a>
+        <button id="theme-toggle" class="btn" style="padding:6px 10px">Toggle</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Position Size & Risk Calculator</h1>
+          <p class="muted">Quickly compute position size, money at risk and distance-to-stop for Forex, Crypto and CFD trades.</p>
+          <div class="card" id="calculator">
+            <div class="calculator">
+              <div class="form-row">
+                <div class="field">
+                  <label>Account balance</label>
+                  <input id="account" class="calc-input" type="number" placeholder="10000" value="10000">
+                </div>
+                <div class="field">
+                  <label>Currency</label>
+                  <select id="account-currency" class="calc-input"><option>USD</option><option>EUR</option><option>GBP</option><option>PLN</option></select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field"><label>Risk per trade (%)</label><input id="risk-pct" class="calc-input" type="number" value="1"></div>
+                <div class="field"><label>Instrument</label>
+                  <select id="instrument" class="calc-input"><option value="forex">Forex</option><option value="crypto">Crypto</option><option value="cfd">CFD / Indices</option></select>
+                </div>
+                <div class="field"><label>Pair (e.g. EURUSD)</label><input id="pair" class="calc-input" type="text" placeholder="EURUSD"></div>
+              </div>
+
+              <div class="form-row">
+                <div class="field"><label>Entry price</label><input id="entry" class="calc-input" type="number" step="any" placeholder="1.2345"></div>
+                <div class="field"><label>Stop-loss price</label><input id="stop" class="calc-input" type="number" step="any" placeholder="1.2300"></div>
+              </div>
+
+              <div class="form-row">
+                <div class="field"><label>Take-profit (optional)</label><input id="tp" class="calc-input" type="number" step="any" placeholder="1.2450"></div>
+                <div style="width:160px"><label>&nbsp;</label><button id="calc-run" class="btn">Calculate</button></div>
+              </div>
+
+              <div id="calc-error" class="error" style="display:block;min-height:24px"></div>
+
+              <div class="results">
+                <div class="result"><div class="muted">Position size</div><div id="out-position" class="value">-</div></div>
+                <div class="result"><div class="muted">Money at risk</div><div id="out-risk-amt" class="value">-</div></div>
+                <div class="result"><div class="muted">Distance</div><div id="out-distance" class="value">-</div></div>
+                <div class="result"><div class="muted">Risk : Reward</div><div id="out-rr" class="value">-</div></div>
+              </div>
+
+              <details class="collapse"><summary>How is this calculated?</summary>
+                <div style="margin-top:10px" class="muted">
+                  <p>We compute the money at risk as <strong>account balance × risk %</strong>. For Forex we measure stop-loss distance in pips (0.0001 for most pairs, 0.01 for JPY pairs) and estimate units by dividing the risk amount by (stop pips × pip value per unit). Standard lot = 100,000 units. For Crypto and CFDs we compute units = risk amount / absolute price distance. These calculations assume your account currency matches the quoted currency for Forex pairs — see full notes in Guides.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <p class="seo-intro">A simple, fast calculator for position sizing and risk awareness. Use it to size trades before placing them — never a recommendation.</p>
+
+          <h3 style="margin-top:18px">Recommended Brokers</h3>
+          <div class="brokers card" id="brokers-list"></div>
+        </div>
+
+        <aside class="card">
+          <h3>Quick tips</h3>
+          <ul class="muted"><li>Keep risk per trade small (1% is common).</li><li>Use risk-reward ratio to vet trades.</li><li>Check your broker's contract size and fees.</li></ul>
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      <div>Affiliate disclosure: Some links may be affiliate links.</div>
+      <div>Risk warning: Trading involves risk of loss. Past performance is not indicative of future results.</div>
+      <div style="margin-top:8px"><a href="/privacy.html">Privacy Policy</a> • <a href="/terms.html">Terms</a></div>
+    </footer>
+  </div>
+
+  <script src="/data/brokers.js"></script>
+  <script src="/assets/js/calculator.js"></script>
+  <script>
+    // Render brokers from data file (editable)
+    const el = document.getElementById('brokers-list')
+    if(window.BROKERS && el){
+      BROKERS.forEach(b=>{
+        const card = document.createElement('div');card.className='broker-card card'
+        card.innerHTML = `<div style="height:52px;background:rgba(255,255,255,0.02);border-radius:8px;display:flex;align-items:center;justify-content:center">${b.logo?'<img src="'+b.logo+'" alt="'+b.name+'" style="max-height:40px">':'<strong>'+b.name+'</strong>'}</div><div class="muted">${b.pros.join(' • ')}</div><div style="margin-top:8px"><a class="btn" href="${b.url}">Visit Broker</a></div>`
+        el.appendChild(card)
+      })
+    }
+  </script>
+</body>
+</html>
